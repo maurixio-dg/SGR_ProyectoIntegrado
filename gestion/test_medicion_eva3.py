@@ -2,7 +2,7 @@
 from datetime import date, timedelta
 from decimal import Decimal
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 from catalogos.models import Cargo
@@ -12,7 +12,7 @@ from .medicion_eva3_calculos import contar_habiles, calcular_resumen_meta
 from .models import (Actividad, Periodo, MetaIndicador, ActividadIndicador,
                      ConfiguracionMetaSGR, AusenciaSGR)
 
-
+@override_settings(SECURE_SSL_REDIRECT=False)
 class MedicionEVA3Tests(TestCase):
     @classmethod
     def setUpTestData(cls):

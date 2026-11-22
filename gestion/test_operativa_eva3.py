@@ -1,7 +1,7 @@
 """Pruebas Django de la fase 2; ejecutarlas con python manage.py test gestion.test_operativa_eva3."""
 from datetime import timedelta
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 from catalogos.models import Cargo
@@ -11,7 +11,7 @@ from .models import (Actividad, Periodo, AgendaCompromiso,
                      MetaIndicador, ActividadIndicador)
 from .operativa_eva3 import _resumen_meta
 
-
+@override_settings(SECURE_SSL_REDIRECT=False)
 class GestionOperativaEVA3Tests(TestCase):
     @classmethod
     def setUpTestData(cls):

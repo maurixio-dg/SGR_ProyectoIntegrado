@@ -46,3 +46,10 @@ backups/
 # Archivos temporales de instaladores
 *.respaldo_id_*
 /.sgr_validacion_matriz_cargos_ponderaciones_v1
+
+# Archivos estáticos generados por Django
+/staticfiles/
+
+# Respaldos locales de configuración
+/config/settings.py.bak
+/config/settings.py.backup-https

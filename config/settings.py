@@ -186,3 +186,23 @@ LOGOUT_REDIRECT_URL = '/login/'
 
 # Evidencias de actividades: almacenamiento privado local.
 MEDIA_ROOT = BASE_DIR / "private_evidencias"
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+
+# ==========================================
+# SEGURIDAD HTTPS - SGR
+# Municipalidad de La Serena
+# ==========================================
+
+# Reconocer HTTPS mediante Nginx
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+# Proteger las cookies de autenticación
+SESSION_COOKIE_SECURE = True
+
+# Proteger las cookies CSRF
+CSRF_COOKIE_SECURE = True
+
+# Forzar HTTPS desde Django
+SECURE_SSL_REDIRECT = True
