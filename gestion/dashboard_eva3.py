@@ -25,6 +25,10 @@ def _resumen_tablas_maestras(usuario):
     if propio is None:
         return {"total_delegaciones": 0, "total_funcionarios": 0, "total_cargos": 0}
 
+    # El coordinador no tiene permiso para consultar la dotación ni sus cargos.
+    if getattr(usuario, "rol", "") == "COORD":
+        return {"total_delegaciones": 0, "total_funcionarios": 0, "total_cargos": 0}
+
     if es_jefatura(usuario) or getattr(usuario, "rol", "") in ("VERIF", "CONS"):
         funcionarios = Funcionario.objects.filter(delegacion_id=propio.delegacion_id)
     else:

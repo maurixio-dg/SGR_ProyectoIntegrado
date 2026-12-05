@@ -30,9 +30,18 @@ class ActividadForm(forms.ModelForm):
         administrador = bool(usuario and (usuario.is_superuser or getattr(usuario, "rol", "") == "ADMIN"))
         if usuario and not administrador:
             propios = Funcionario.objects.filter(usuario=usuario)
-            self.fields["funcionario"].queryset = propios
+            if getattr(usuario, "rol", "") == "DELEG":
+                # El delegado puede registrar actividades para cualquier
+                # funcionario de su propia delegación.
+                propio = propios.first()
+                self.fields["funcionario"].queryset = (
+                    Funcionario.objects.filter(delegacion_id=propio.delegacion_id)
+                    if propio else Funcionario.objects.none()
+                )
+            else:
+                self.fields["funcionario"].queryset = propios
             self.fields["delegacion"].queryset = Delegacion.objects.filter(
-                pk__in=propios.values_list("delegacion_id", flat=True)
+                pk__in=self.fields["funcionario"].queryset.values_list("delegacion_id", flat=True)
             )
             if propios.exists() and not self.is_bound and not self.instance.pk:
                 self.initial.setdefault("funcionario", propios.first().pk)

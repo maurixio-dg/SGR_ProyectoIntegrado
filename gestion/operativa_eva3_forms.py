@@ -13,7 +13,9 @@ def usuario_funcionario(usuario):
 
 
 def es_jefatura(usuario):
-    return es_admin(usuario) or getattr(usuario, "rol", "") in ("COORD", "DELEG")
+    # La coordinación no administra ni inspecciona la dotación. El delegado
+    # es la jefatura operativa de su delegación.
+    return es_admin(usuario) or getattr(usuario, "rol", "") == "DELEG"
 
 
 def adaptar_widgets(formulario):

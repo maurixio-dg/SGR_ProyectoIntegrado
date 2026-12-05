@@ -44,7 +44,7 @@ def puede_revisar(user, gestion):
         return False
     if es_admin(user):
         return True
-    return (getattr(user, 'rol', '') in ('COORD','DELEG','VERIF') and
+    return (getattr(user, 'rol', '') == 'DELEG' and
             delegacion_usuario(user) == gestion.delegacion_id and gestion.creado_por_id != user.pk)
 
 

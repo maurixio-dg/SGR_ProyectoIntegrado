@@ -32,7 +32,7 @@
 
 <!-- Resumen de tablas maestras -->
 <div class="row g-4 mb-4">
-    <div class="col-md-6 col-xl-4">
+    {% if request.user.rol != 'COORD' %}<div class="col-md-6 col-xl-4">
         <div class="metric-card metric-red">
             <div class="metric-icon"><i class="bi bi-bank" aria-hidden="true"></i></div>
             <div class="metric-info">
@@ -46,8 +46,8 @@
             </a>
             {% endif %}
         </div>
-    </div>
-    <div class="col-md-6 col-xl-4">
+    </div>{% endif %}
+    {% if request.user.rol != 'COORD' %}<div class="col-md-6 col-xl-4">
         <div class="metric-card metric-blue">
             <div class="metric-icon"><i class="bi bi-people-fill" aria-hidden="true"></i></div>
             <div class="metric-info">
@@ -61,8 +61,8 @@
             </a>
             {% endif %}
         </div>
-    </div>
-    <div class="col-md-6 col-xl-4">
+    </div>{% endif %}
+    {% if request.user.rol != 'COORD' %}<div class="col-md-6 col-xl-4">
         <div class="metric-card metric-green">
             <div class="metric-icon"><i class="bi bi-briefcase-fill" aria-hidden="true"></i></div>
             <div class="metric-info">
@@ -76,7 +76,7 @@
             </a>
             {% endif %}
         </div>
-    </div>
+    </div>{% endif %}
 </div>
 
 <!-- Gestión operativa -->

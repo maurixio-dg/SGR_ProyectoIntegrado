@@ -23,7 +23,7 @@ def actividades_visibles(usuario):
     funcionario = Funcionario.objects.filter(usuario=usuario).first()
     if funcionario is None:
         return consulta.none()
-    if getattr(usuario, "rol", "") in ("COORD", "DELEG"):
+    if getattr(usuario, "rol", "") == "DELEG":
         return consulta.filter(delegacion_id=funcionario.delegacion_id)
     return consulta.filter(funcionario=funcionario)
 

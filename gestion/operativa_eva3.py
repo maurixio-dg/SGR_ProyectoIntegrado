@@ -69,7 +69,9 @@ def _puede_gestionar_meta(usuario):
 def _validadores_pueden_revisar(usuario, actividad):
     if es_admin(usuario):
         return True
-    if getattr(usuario, "rol", "") not in ("VERIF", "COORD", "DELEG"):
+    # La aprobación formal corresponde al delegado. Coordinador y
+    # funcionario pueden consultar o preparar, pero no aprobar.
+    if getattr(usuario, "rol", "") != "DELEG":
         return False
     propio = usuario_funcionario(usuario)
     return bool(propio and propio.delegacion_id == actividad.delegacion_id and actividad.creado_por_id != usuario.pk)
@@ -214,7 +216,7 @@ def editar_meta(request, pk):
 def _actividades_para_revisar(usuario):
     if es_admin(usuario):
         return Actividad.objects.all()
-    if getattr(usuario, "rol", "") not in ("COORD", "DELEG", "VERIF"):
+    if getattr(usuario, "rol", "") != "DELEG":
         raise PermissionDenied("Este perfil no puede validar actividades.")
     propio = usuario_funcionario(usuario)
     if propio is None:
@@ -255,6 +257,9 @@ def resolver_actividad(request, pk):
     decision = request.POST.get("decision")
     if decision not in ("APR", "RECH"):
         raise PermissionDenied("Decisión inválida.")
+    if decision == "APR" and not actividad.evidencia:
+        messages.error(request, "No se puede aprobar una actividad sin evidencia adjunta.")
+        return redirect("gestion:validar_evidencias")
     formulario = RevisionActividadConMetaForm(request.POST, actividad=actividad)
     if not formulario.is_valid():
         messages.error(request, "Seleccione un ítem de la misma delegación y período, o deje sin asignar.")

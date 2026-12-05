@@ -172,6 +172,9 @@ def resolver_gestion(request,pk):
     if estado in (GestionSocial.Estado.RECHAZADA,GestionSocial.Estado.MAS_ANTECEDENTES) and len(comentario)<5:
         messages.error(request,'Explique el motivo de la solicitud o rechazo (mínimo 5 caracteres).')
         return redirect('tubo:detalle_gestion',pk=pk)
+    if estado == GestionSocial.Estado.APROBADA and not gestion.evidencia:
+        messages.error(request,'No se puede aprobar una gestión del Tubo sin evidencia adjunta.')
+        return redirect('tubo:detalle_gestion',pk=pk)
     with transaction.atomic():
         registro=GestionSocial.objects.select_for_update().get(pk=pk)
         if not puede_revisar(request.user,registro):
