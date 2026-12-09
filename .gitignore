@@ -1,0 +1,65 @@
+# Entornos virtuales
+venv/
+.venv/
+
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Base de datos local
+db.sqlite3
+*.sqlite3
+
+# Archivos temporales
+*.log
+.pytest_cache/
+.vscode/
+
+# Claves SSH
+*.pem
+*.key
+
+# Archivos locales
+.DS_Store
+Thumbs.db
+
+# Respaldos de bases de datos
+backups/
+*.sql
+# Evaluación 3
+/private_evidencias/
+/.respaldo_eva3_fase1/
+
+/.respaldo_eva3_fase3/
+/.respaldo_eva3_dashboard/
+/.respaldo_eva3_fase4/
+/.sgr_importaciones_pendientes/
+/.respaldo_eva3_fase5_1/
+/.respaldo_eva3_fase5_2_403/
+
+/.respaldo_eva3_fase5_3/
+# Archivos temporales de instaladores
+*.respaldo_id_*
+/.sgr_validacion_matriz_cargos_ponderaciones_v1
+
+# Archivos estáticos generados por Django
+/staticfiles/
+
+# Respaldos locales de configuración
+/config/settings.py.bak
+/config/settings.py.backup-https
+
+# Demostraciones y evidencias locales
+demo_security.sqlite3
+demo_private_evidencias/
+evidencias_seguridad/
+
+.env.wamp
+
+evidencias_calidad/
+calidad_private_evidencias/

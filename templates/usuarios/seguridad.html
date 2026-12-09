@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Seguridad y servicio | SGR{% endblock %}
+{% block content %}
+<div class="container-fluid py-3">
+<h1>Seguridad, privacidad y servicio</h1>
+<p class="text-muted">{{ entorno }} · Motor: {{ motor }} · Consulta para Administración y Auditor</p>
+<div class="alert alert-info">Estado leído de la configuración actual. Una opción activa no sustituye las pruebas de acceso ni certifica el despliegue.</div>
+<div class="row g-4"><section class="col-xl-7"><div class="card p-4"><h2 class="h4">Acceso y sesiones</h2>
+<p>Usuario: <strong>{{ request.user.username }}</strong> · Rol: {{ request.user.get_rol_display }}</p>
+<p>Hash de contraseña: <strong>{{ algoritmo }}</strong> · Caducidad de sesión: {{ duracion }} minutos.</p>
+<p>No se muestran contraseñas, hashes completos ni identificadores de sesión.</p>
+<table class="table"><thead><tr><th>Control</th><th>Estado actual</th></tr></thead><tbody>{% for nombre, activo in controles %}<tr><td>{{ nombre }}</td><td>{% if activo %}<span class="badge bg-success">Activo</span>{% else %}<span class="badge bg-warning text-dark">Inactivo</span>{% endif %}</td></tr>{% endfor %}</tbody></table>
+</div></section><section class="col-xl-5"><div class="card p-4"><h2 class="h4">Evidencias privadas</h2><p>Las actividades se consultan mediante ORM y se filtran por responsable, delegación o perfil global autorizado. La descarga vuelve a comprobar el permiso.</p><p>PDF, JPG, PNG, DOCX y XLSX: máximo 5 MB; extensión y firma del contenido. Office incluye límites de descompresión y rechazo de macros.</p><p>Descarga como adjunto, sin caché y con <code>nosniff</code>. No hay ruta pública de archivos privados.</p><small>La validación estructural no sustituye un antivirus.</small></div></section></div>
+<section class="card p-4 mt-4"><h2 class="h4">SaaS, IaaS y PaaS</h2><table class="table"><thead><tr><th>Modelo</th><th>Aplicación al SGR</th><th>Alcance</th></tr></thead><tbody><tr><td>SaaS</td><td>Usuarios acceden al SGR por navegador y cuentan con permisos por rol.</td><td>Aplicación web operativa; sin facturación ni aislamiento entre municipios independientes.</td></tr><tr><td>IaaS</td><td>EC2: servidor, red y disco administrados por el equipo.</td><td>Despliegue descrito en README; verificar en AWS.</td></tr><tr><td>PaaS</td><td>Alternativa de plataforma administrada para ejecutar Django.</td><td>No desplegada; preparación WSGI incluida. No equivale a instalar Django en EC2.</td></tr></tbody></table></section>
+<section class="card p-4 mt-4"><h2 class="h4">Privacidad, ética y confiabilidad</h2><p>Usar datos ficticios para demostraciones. Acceder solo a información necesaria para la función asignada; no compartir evidencias ni credenciales. Reportar incidentes al responsable del sistema.</p><p>ACM: respeto de privacidad y confidencialidad. Ley 21.459: referencia sobre delitos informáticos, no certificación de cumplimiento. OWASP orienta controles y pruebas.</p><p>La continuidad requiere respaldos y pruebas de restauración. La disponibilidad y la recuperación del servicio no se acreditan solo con esta pantalla.</p>
+<a href="https://www.acm.org/code-of-ethics">Código ACM</a> · <a href="https://owasp.org/www-project-top-ten/">OWASP</a> · <a href="https://www.bcn.cl/leychile/navegar?idNorma=1177743">Ley 21.459</a></section></div>
+{% endblock %}
