@@ -9,7 +9,7 @@ PaaS: alternativa de plataforma administrada, no un módulo de Django. Se incluy
 ## Preparación de publicación
 1. Crear usuario de servicio sgr y copiar el proyecto a /opt/sgr; conservar respaldo previo.
 2. Crear venv e instalar deploy/requirements-production.txt; requiere bibliotecas nativas de MariaDB.
-3. Definir DJANGO_SECRET_KEY, DJANGO_DEBUG=False, DJANGO_ALLOWED_HOSTS y SGR_DB_* en /etc/sgr/sgr.env, permisos 600; no versionar secretos.
+3. Definir DJANGO_SECRET_KEY, DJANGO_DEBUG=False, DJANGO_ALLOWED_HOSTS=44.209.163.125, DJANGO_CSRF_TRUSTED_ORIGINS=https://44.209.163.125 y SGR_DB_* en /etc/sgr/sgr.env, permisos 600; no versionar secretos ni credenciales de usuarios.
 4. Ejecutar manage.py check --deploy, migrate y collectstatic. Conceder escritura al servicio solo en private_evidencias.
 5. Adaptar e instalar sgr-django.service; adaptar los bloques nginx-locations.conf al server HTTPS ya existente. No reemplazar certificados con valores de ejemplo.
 6. El puerto 8000 solo debe aceptar tráfico del proxy. MariaDB no debe quedar expuesta a Internet. Nginx debe sobrescribir X-Forwarded-Proto.

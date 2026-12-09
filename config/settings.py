@@ -44,7 +44,22 @@ if not SECRET_KEY:
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DJANGO_DEBUG', 'False').lower() in {'1', 'true', 'yes', 'on'}
 
-ALLOWED_HOSTS = [h.strip() for h in os.environ.get('DJANGO_ALLOWED_HOSTS', '127.0.0.1,localhost').split(',') if h.strip()]
+ALLOWED_HOSTS = [
+    h.strip()
+    for h in os.environ.get('DJANGO_ALLOWED_HOSTS', '44.209.163.125').split(',')
+    if h.strip()
+]
+
+# Orígenes HTTPS permitidos para el formulario de inicio de sesión y las vistas POST.
+# Mantener esta lista en variables de entorno cuando se use un dominio propio.
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get(
+        'DJANGO_CSRF_TRUSTED_ORIGINS',
+        'https://44.209.163.125',
+    ).split(',')
+    if origin.strip()
+]
 
 
 # Application definition
